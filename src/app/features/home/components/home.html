@@ -1,0 +1,11 @@
+<app-search-header (search)="onSearch($event)"></app-search-header>
+
+<section class="movie-grid">
+  <div class="movie-card" *ngFor="let movie of filteredMovies">
+    <a [routerLink]="['/details', movie.id]">
+      <img [src]="movie.image" [alt]="movie.title"/>
+      <h3>{{ movie.title }}</h3>
+      <p>⭐ {{ movie.rating }}</p>
+    </a>
+  </div>
+</section>

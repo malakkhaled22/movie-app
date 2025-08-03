@@ -1,0 +1,24 @@
+<nav class="navbar">
+  <div class="navbar-left">
+    <span class="logo">Movie App</span>
+  </div>
+
+  <div class="navbar-right">
+    <!-- Watchlist -->
+    <a class="watchlist" routerLink="/watchlist">❤️ Watchlist</a>
+
+    <!-- Language Dropdown -->
+    <div class="dropdown" (click)="toggleDropdown()">
+      <button class="dropdown-toggle">
+        Language
+        <span class="arrow" [class.open]="dropdownOpen">▼</span>
+        <div class="current-lang"> {{ currentLang }}</div>
+      </button>
+      <ul class="dropdown-menu" *ngIf="dropdownOpen">
+        <li (click)="changeLanguage('en')">English</li>
+        <li (click)="changeLanguage('ar')">Arabic</li>
+        <li (click)="changeLanguage('fr')">French</li>
+      </ul>
+    </div>
+  </div>
+</nav>
